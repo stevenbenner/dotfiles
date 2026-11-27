@@ -16,15 +16,24 @@ if [[ $OSTYPE = freebsd* ]]; then
 fi
 
 # create XDG directories if they do not already exist
-if [[ ! -d $XDG_CACHE_HOME/zsh ]]; then
-	echo 'No zsh cache directory found! Creating cache directory.'
-	mkdir -p --mode=0700 "$XDG_CACHE_HOME/zsh"
-fi
-if [[ ! -d $XDG_DATA_HOME ]]; then
-	echo 'No XDG data directory found! Creating data directory.'
-	mkdir -p --mode=0700 "$XDG_DATA_HOME"
-fi
-if [[ ! -d $XDG_STATE_HOME/zsh ]]; then
-	echo 'No zsh state directory found! Creating state directory.'
-	mkdir -p --mode=0700 "$XDG_STATE_HOME/zsh"
-fi
+create_xdg_dirs() {
+	local dir
+	for dir in $XDG_CACHE_HOME $XDG_CONFIG_HOME $XDG_DATA_HOME $XDG_STATE_HOME; do
+		if [[ ! -d $dir ]]; then
+			echo "Creating directory '$dir'."
+			mkdir --parents -- "$dir"
+			chmod 0700 -- "$dir" "$dir/../"
+		fi
+	done
+
+	# create zsh directories
+	if [[ ! -d $XDG_CACHE_HOME/zsh ]]; then
+		echo 'No zsh cache directory found! Creating cache directory.'
+		mkdir -p --mode=0700 "$XDG_CACHE_HOME/zsh"
+	fi
+	if [[ ! -d $XDG_STATE_HOME/zsh ]]; then
+		echo 'No zsh state directory found! Creating state directory.'
+		mkdir -p --mode=0700 "$XDG_STATE_HOME/zsh"
+	fi
+}
+create_xdg_dirs
