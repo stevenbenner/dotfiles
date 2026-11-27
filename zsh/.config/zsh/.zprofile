@@ -16,6 +16,7 @@ if [[ $OSTYPE = freebsd* ]]; then
 fi
 
 # create XDG directories if they do not already exist
+# shellcheck disable=SC2174
 create_xdg_dirs() {
 	local dir
 	for dir in $XDG_CACHE_HOME $XDG_CONFIG_HOME $XDG_DATA_HOME $XDG_STATE_HOME; do
