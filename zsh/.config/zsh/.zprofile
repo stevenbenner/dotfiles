@@ -25,19 +25,19 @@ create_xdg_dirs() {
 	for dir in $XDG_CACHE_HOME $XDG_CONFIG_HOME $XDG_DATA_HOME $XDG_STATE_HOME; do
 		if [[ ! -d $dir ]]; then
 			echo "Creating directory '$dir'."
-			mkdir --parents -- "$dir"
-			chmod 0700 -- "$dir" "$dir/../"
+			mkdir -p "$dir"
+			chmod 0700 "$dir" "$dir/../"
 		fi
 	done
 
 	# create zsh directories
 	if [[ ! -d $XDG_CACHE_HOME/zsh ]]; then
 		echo 'No zsh cache directory found! Creating cache directory.'
-		mkdir -p --mode=0700 "$XDG_CACHE_HOME/zsh"
+		mkdir -p -m 0700 "$XDG_CACHE_HOME/zsh"
 	fi
 	if [[ ! -d $XDG_STATE_HOME/zsh ]]; then
 		echo 'No zsh state directory found! Creating state directory.'
-		mkdir -p --mode=0700 "$XDG_STATE_HOME/zsh"
+		mkdir -p -m 0700 "$XDG_STATE_HOME/zsh"
 	fi
 }
 create_xdg_dirs
