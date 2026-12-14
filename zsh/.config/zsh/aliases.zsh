@@ -38,8 +38,8 @@ alias ip='ip -color'
 alias wget='wget --hsts-file="$XDG_CACHE_HOME/wget-hsts"'
 
 # custom commands
-alias newest='find . \( -path \*/.git -o -path \*/node_modules \) -prune -o -type f -printf "%TY-%Tm-%Td %TT %p\n" | sort -r | less'
 alias diskspace='du -S | sort -rn | less'
 alias dlwebsite='wget --recursive --mirror --page-requisites --convert-links --adjust-extension --continue --verbose -P ~/Downloads'
+alias newest='find . \( -path \*/.git -o -path \*/node_modules \) -prune -o -type f -printf "%TY-%Tm-%Td %TT %p\n" | sort -r | less'
 alias screenrecord='ffmpeg -f x11grab -i $DISPLAY -f pulse -i default -c:v libx264rgb -color_range 2 ~/Videos/screenrecord-"$(date --iso-8601=seconds)".mkv'
 alias wanip='wget --quiet --output-document=- https://ipecho.net/plain; echo'
