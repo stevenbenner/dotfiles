@@ -1,6 +1,6 @@
 precmd() {
 	# print working directory to title
-	print -Pn "\e]2;$PWD\a"
+	print -Pn '\e]2;%~\a'
 }
 
 # shellcheck disable=SC2296
