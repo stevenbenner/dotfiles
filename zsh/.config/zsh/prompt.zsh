@@ -53,5 +53,14 @@ ssh_prompt_info() {
 	fi
 }
 
+exit_code_prompt_info() {
+	local prev_exit_code=$?
+	if (( prev_exit_code != 0 )); then
+		echo "%F{red}[%B$prev_exit_code%b]%f"
+	fi
+}
+
 # shellcheck disable=SC2016
 export PROMPT='%K{236} %B$(ssh_prompt_info)%~%<<%b $(git_prompt_info)%k%F{236}▓▒%f '
+# shellcheck disable=SC2016
+export RPROMPT='$(exit_code_prompt_info)'
