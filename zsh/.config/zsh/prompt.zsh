@@ -54,4 +54,4 @@ ssh_prompt_info() {
 }
 
 # shellcheck disable=SC2016
-export PROMPT='$(ssh_prompt_info)%~%<< $(git_prompt_info)► '
+export PROMPT='%K{236} %B$(ssh_prompt_info)%~%<<%b $(git_prompt_info)%k%F{236}▓▒%f '
