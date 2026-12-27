@@ -14,8 +14,13 @@ fi
 unset home_local_bin
 
 # override terminal to enable alternate screen on freebsd
+# most termcap options on freebsd are missing the ti and te termcap entries
+# needed for alternate screens (clearing) - the best options for that are:
+#  - xterm-clear: made specifically for clear support, but only 8 colors
+#  - xterm-termite: made for termite, but supports clear and 256 colors
+#  - alacritty: basically same as xterm-termite, but includes a lot more
 if [[ $OSTYPE = freebsd* ]]; then
-	TERM='xterm-clear'
+	TERM='xterm-termite'
 fi
 
 # create XDG directories if they do not already exist
